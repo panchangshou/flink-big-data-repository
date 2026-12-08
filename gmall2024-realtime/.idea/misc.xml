@@ -7,6 +7,12 @@
         <option value="$PROJECT_DIR$/pom.xml" />
       </list>
     </option>
+    <option name="ignoredFiles">
+      <set>
+        <option value="$PROJECT_DIR$/realtime-dws/12.1.1realtime-dws-traffic-source-keyword-page-view-window/pom.xml" />
+        <option value="$PROJECT_DIR$/realtime-dws/12.2.1realtime-dws-traffic-vc-ch-ar-is_new-page-view-window/pom.xml" />
+      </set>
+    </option>
   </component>
   <component name="ProjectRootManager" version="2" languageLevel="JDK_1_8" default="true" project-jdk-name="corretto-1.8" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/out" />

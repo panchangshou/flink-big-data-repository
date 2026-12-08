@@ -80,30 +80,30 @@ public class FlinkSinkUtil {
     }
 
     //获取DorisSink
-//    public static DorisSink<String> getDorisSink(String tableName){
-//        Properties props = new Properties();
-//        props.setProperty("format", "json");
-//        props.setProperty("read_json_by_line", "true"); // 每行一条 json 数据
-//
-//        DorisSink<String> sink = DorisSink.<String>builder()
-//                .setDorisReadOptions(DorisReadOptions.builder().build())
-//                .setDorisOptions(DorisOptions.builder() // 设置 doris 的连接参数
-//                        .setFenodes("hadoop102:7030")
-//                        .setTableIdentifier(Constant.DORIS_DATABASE + "." + tableName)
-//                        .setUsername("root")
-//                        .setPassword("aaaaaa")
-//                        .build())
-//                .setDorisExecutionOptions(DorisExecutionOptions.builder() // 执行参数
-//                        //.setLabelPrefix("doris-label")  // stream-load 导入的时候的 label 前缀
-//                        .disable2PC() // 开启两阶段提交后,labelPrefix 需要全局唯一,为了测试方便禁用两阶段提交
-//                        .setDeletable(false)
-//                        .setBufferCount(3) // 用于缓存stream load数据的缓冲条数: 默认 3
-//                        .setBufferSize(1024*1024) //用于缓存stream load数据的缓冲区大小: 默认 1M
-//                        .setMaxRetries(3)
-//                        .setStreamLoadProp(props) // 设置 stream load 的数据格式 默认是 csv,根据需要改成 json
-//                        .build())
-//                .setSerializer(new SimpleStringSerializer())
-//                .build();
-//        return sink;
-//    }
+    public static DorisSink<String> getDorisSink(String tableName){
+        Properties props = new Properties();
+        props.setProperty("format", "json");
+        props.setProperty("read_json_by_line", "true"); // 每行一条 json 数据
+
+        DorisSink<String> sink = DorisSink.<String>builder()
+                .setDorisReadOptions(DorisReadOptions.builder().build())
+                .setDorisOptions(DorisOptions.builder() // 设置 doris 的连接参数
+                        .setFenodes("hadoop102:7030")
+                        .setTableIdentifier(Constant.DORIS_DATABASE + "." + tableName)
+                        .setUsername("root")
+                        .setPassword("aaaaaa")
+                        .build())
+                .setDorisExecutionOptions(DorisExecutionOptions.builder() // 执行参数
+                        //.setLabelPrefix("doris-label")  // stream-load 导入的时候的 label 前缀
+                        .disable2PC() // 开启两阶段提交后,labelPrefix 需要全局唯一,为了测试方便禁用两阶段提交
+                        .setDeletable(false)
+                        .setBufferCount(3) // 用于缓存stream load数据的缓冲条数: 默认 3
+                        .setBufferSize(1024*1024) //用于缓存stream load数据的缓冲区大小: 默认 1M
+                        .setMaxRetries(3)
+                        .setStreamLoadProp(props) // 设置 stream load 的数据格式 默认是 csv,根据需要改成 json
+                        .build())
+                .setSerializer(new SimpleStringSerializer())
+                .build();
+        return sink;
+    }
 }
